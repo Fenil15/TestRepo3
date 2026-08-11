@@ -1,0 +1,15 @@
+-- CreateTable for login/reset tokens
+CREATE TABLE IF NOT EXISTS LoginToken (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  userId INTEGER NOT NULL,
+  tokenHash TEXT NOT NULL UNIQUE,
+  type TEXT NOT NULL DEFAULT 'RESET' CHECK (type IN ('RESET')),
+  expiresAt DATETIME NOT NULL,
+  usedAt DATETIME,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT LoginToken_userId_fkey FOREIGN KEY (userId) REFERENCES User(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS LoginToken_user_idx ON LoginToken(userId);
+CREATE INDEX IF NOT EXISTS LoginToken_expires_idx ON LoginToken(expiresAt);
+

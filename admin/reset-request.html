@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password Reset Request</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Request Password Reset</h1>
+    <form action="/auth/reset-request" method="post">
+      <label>Email <input type="email" name="email" required /></label>
+      <button type="submit">Send reset link</button>
+    </form>
+  </main>
+  <script src="/public/admin/js/reset.js" type="module"></script>
+</body>
+</html>
+
