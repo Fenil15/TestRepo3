@@ -90,3 +90,6 @@ The primary theme/background color is light blue (#ADD8E6). The tab text in the 
 - Check for any console errors or warnings when interacting with the tab bar.
 
 Make sure to update any references or styles using this color to match the theme guidelines.
+
+### Healthcheck
+- GET /health returns HTTP 200 when the server is up. Example: curl -fsS http://localhost:3000/health
