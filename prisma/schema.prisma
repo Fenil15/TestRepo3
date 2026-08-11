@@ -1,11 +1,22 @@
-// Placeholder Prisma schema for future slices. Not used at runtime.
-// datasource and generator are intentionally minimal to avoid runtime deps.
+// Prisma schema for auth + users (SQLite)
 
 generator client {
-  provider = prisma-client-js
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = sqlite
-  url      = env(DATABASE_URL)
+  provider = "sqlite"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
 }
