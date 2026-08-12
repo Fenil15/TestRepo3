@@ -1,8 +1,8 @@
 /* Base styles for the document */
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
-  color: #333;
+  background-color: #0000FF;
+  color: #FFFFFF;
   margin: 0;
   padding: 0;
 }
@@ -38,7 +38,7 @@ nav ul li a {
 }
 
 footer {
-  background-color: #0000FF;
+  background-color: #FFFFFF;
   color: white;
   text-align: center;
   padding: 10px 0;
@@ -83,3 +83,8 @@ p {
   margin: 0 0 10px 0;
 }
 
+
+/* Default link color ensures contrast on blue background; tab bar items override their own color below. */
+a {
+  color: #FFFFFF;
+}
