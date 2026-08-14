@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users · Acme Admin</title>
+    <meta name="theme-color" content="#ADD8E6">
+    <script>
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    </script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+    <header class="topbar"></header>
+
+    <main class="page-wrap" id="page" hidden>
+        <div class="page-head">
+            <div>
+                <h1>Users</h1>
+                <p class="sub" id="user-count-sub">Manage accounts, roles and access.</p>
+            </div>
+            <button class="btn primary" id="add-btn" type="button" hidden>+ Add user</button>
+        </div>
+
+        <section class="card">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input class="field" id="search" type="search" placeholder="Search name or email…" aria-label="Search users">
+                </div>
+                <select class="field" id="role-filter" aria-label="Filter by role">
+                    <option value="">All roles</option>
+                </select>
+                <select class="field" id="status-filter" aria-label="Filter by status">
+                    <option value="">All statuses</option>
+                </select>
+                <div class="grow"></div>
+                <button class="btn" id="import-btn" type="button" hidden>Import</button>
+                <div class="menu-wrap" id="export-wrap" hidden>
+                    <button class="btn" id="export-btn" type="button" aria-haspopup="menu" aria-expanded="false">Export ▾</button>
+                    <div class="menu" id="export-menu" role="menu" hidden>
+                        <button class="row" type="button" role="menuitem" data-format="csv"><span>Export as CSV</span></button>
+                        <button class="row" type="button" role="menuitem" data-format="json"><span>Export as JSON</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table class="data" aria-label="Users">
+                    <thead>
+                        <tr>
+                            <th data-sort="name"><button class="sort" type="button">User <span class="arrow">▲</span></button></th>
+                            <th data-sort="role"><button class="sort" type="button">Role <span class="arrow">▲</span></button></th>
+                            <th data-sort="status"><button class="sort" type="button">Status <span class="arrow">▲</span></button></th>
+                            <th class="col-created" data-sort="createdAt"><button class="sort" type="button">Created <span class="arrow">▲</span></button></th>
+                            <th class="col-active" data-sort="lastActiveAt"><button class="sort" type="button">Last active <span class="arrow">▲</span></button></th>
+                            <th aria-label="Actions"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+                <div class="empty-state" id="empty" hidden>No users match the current filters.</div>
+            </div>
+
+            <div class="pager">
+                <span class="count" id="range-label"></span>
+                <div class="grow"></div>
+                <select class="field" id="page-size" aria-label="Rows per page">
+                    <option value="10">10 / page</option>
+                    <option value="25">25 / page</option>
+                    <option value="50">50 / page</option>
+                </select>
+                <div class="pages" id="pages"></div>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrap" id="no-access" hidden>
+        <section class="card access-panel">
+            <h2>No access</h2>
+            <p>Your account doesn't have permission to view users.</p>
+            <a class="btn" href="index.html">Back to site</a>
+        </section>
+    </main>
+
+    <dialog class="modal" id="user-modal">
+        <form method="dialog" id="user-form" novalidate>
+            <div class="modal-head"><h2 id="user-modal-title">Add user</h2></div>
+            <div class="modal-body">
+                <label class="lbl" for="f-name">Name</label>
+                <input class="field" id="f-name" name="name" style="width:100%" maxlength="100">
+                <p class="err" data-for="name"></p>
+
+                <label class="lbl" for="f-email">Email</label>
+                <input class="field" id="f-email" name="email" type="email" style="width:100%">
+                <p class="err" data-for="email"></p>
+
+                <label class="lbl" for="f-role">Role</label>
+                <select class="field" id="f-role" name="role" style="width:100%"></select>
+                <p class="hint" id="role-hint"></p>
+                <p class="err" data-for="role"></p>
+
+                <label class="lbl" for="f-status">Status</label>
+                <select class="field" id="f-status" name="status" style="width:100%"></select>
+                <p class="err" data-for="status"></p>
+
+                <label class="lbl" for="f-password">Password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                <input class="field" id="f-password" name="password" type="password" style="width:100%" autocomplete="new-password" placeholder="Leave blank to keep unset / unchanged">
+                <p class="err" data-for="password"></p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" value="cancel" type="button" data-close>Cancel</button>
+                <button class="btn primary" id="user-save" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="confirm-modal">
+        <div class="modal-head"><h2>Delete user</h2></div>
+        <div class="modal-body"><p id="confirm-text" style="margin:0"></p></div>
+        <div class="modal-foot">
+            <button class="btn" type="button" data-close>Cancel</button>
+            <button class="btn primary danger" id="confirm-delete" type="button" style="background:var(--status-critical);border-color:var(--status-critical);color:#fff">Delete</button>
+        </div>
+    </dialog>
+
+    <dialog class="modal" id="import-modal">
+        <div class="modal-head"><h2>Import users</h2></div>
+        <div class="modal-body">
+            <p style="margin-top:0;color:var(--ink-2)">Upload a CSV or JSON file with columns
+                <code>name, email, role, status</code>. Missing role defaults to
+                <em>member</em>, missing status to <em>invited</em>.</p>
+            <input class="field" id="import-file" type="file" accept=".csv,.json,text/csv,application/json" style="width:100%">
+            <label class="lbl">Existing emails</label>
+            <label style="display:block;margin:2px 0"><input type="radio" name="import-mode" value="skip" checked> Skip duplicates</label>
+            <label style="display:block;margin:2px 0"><input type="radio" name="import-mode" value="update"> Update existing users</label>
+            <p class="err" id="import-error"></p>
+            <div id="import-report" class="hint" style="white-space:pre-line"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn" type="button" data-close>Close</button>
+            <button class="btn primary" id="import-run" type="button" disabled>Import</button>
+        </div>
+    </dialog>
+
+    <script src="js/admin.js"></script>
+    <script src="js/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard · Acme Admin</title>
+    <meta name="theme-color" content="#ADD8E6">
+    <script>
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    </script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+    <header class="topbar"></header>
+
+    <main class="page-wrap" id="page" hidden>
+        <div class="page-head">
+            <div>
+                <h1>Analytics</h1>
+                <p class="sub" id="range-sub"></p>
+            </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Dashboard filters">
+            <div class="menu-wrap">
+                <button class="btn" id="range-btn" type="button" aria-haspopup="menu" aria-expanded="false">Last 30 days ▾</button>
+                <div class="menu" id="range-menu" hidden>
+                    <button class="row" type="button" role="menuitemradio" data-days="7"><span>Last 7 days</span><span class="check">✓</span></button>
+                    <button class="row" type="button" role="menuitemradio" data-days="30" aria-checked="true"><span>Last 30 days</span><span class="check">✓</span></button>
+                    <button class="row" type="button" role="menuitemradio" data-days="90"><span>Last 90 days</span><span class="check">✓</span></button>
+                    <button class="row" type="button" role="menuitemradio" data-days="365"><span>Last 12 months</span><span class="check">✓</span></button>
+                    <div class="custom">
+                        <input class="field" id="custom-from" type="date" aria-label="From date">
+                        <input class="field" id="custom-to" type="date" aria-label="To date">
+                        <button class="btn" id="custom-apply" type="button">Apply custom range</button>
+                    </div>
+                </div>
+            </div>
+            <select class="field" id="role-scope" aria-label="Filter by role">
+                <option value="">All roles</option>
+            </select>
+        </div>
+
+        <section class="kpis" id="kpis"></section>
+
+        <section class="charts">
+            <div class="card chart-card">
+                <h3>New users</h3>
+                <p class="chart-sub" id="new-users-sub"></p>
+                <div class="chart-box" id="chart-new"></div>
+                <details class="data-table"><summary>Data table</summary><div id="table-new"></div></details>
+            </div>
+            <div class="card chart-card">
+                <h3>Active users</h3>
+                <p class="chart-sub" id="active-users-sub"></p>
+                <div class="chart-box" id="chart-active"></div>
+                <details class="data-table"><summary>Data table</summary><div id="table-active"></div></details>
+            </div>
+            <div class="card chart-card">
+                <h3>Users by role</h3>
+                <p class="chart-sub">Accounts existing at the end of the period</p>
+                <div class="chart-box" id="chart-roles"></div>
+                <div class="legend" id="legend-roles"></div>
+                <details class="data-table"><summary>Data table</summary><div id="table-roles"></div></details>
+            </div>
+            <div class="card chart-card">
+                <h3>Users by status</h3>
+                <p class="chart-sub">Account standing at the end of the period</p>
+                <div class="chart-box" id="chart-status"></div>
+                <div class="legend" id="legend-status"></div>
+                <details class="data-table"><summary>Data table</summary><div id="table-status"></div></details>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrap" id="no-access" hidden>
+        <section class="card access-panel">
+            <h2>No access</h2>
+            <p>Your account doesn't have permission to view analytics.</p>
+            <a class="btn" href="index.html">Back to site</a>
+        </section>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -49,6 +49,40 @@ This project uses Node.js and Express, serving static files from the project roo
 
 3. By default, the server runs on [http://localhost:3000](http://localhost:3000), where the `index.html` file will be displayed.
 
+## Admin area: user management & analytics
+
+The app includes an admin section with role-based access control:
+
+- **`login.html`** — sign in (session cookie, httpOnly, scrypt-hashed passwords).
+- **`dashboard.html`** — analytics dashboard: KPI tiles (Total users, New users, Active users, Retention) with deltas vs the previous period and sparklines, charts for new/active users over time and role/status breakdowns, all scoped by a shared date-range (presets + custom) and role filter. Every chart has a hover tooltip and an accessible data-table view.
+- **`users.html`** — user management: search, role/status filters, sortable columns, pagination, create/edit/delete with validation, CSV/JSON export (respects current filters) and CSV/JSON import with per-row error reporting.
+
+### Demo accounts
+
+On first boot the server seeds `data/db.json` (gitignored) with ~250 deterministic demo users and a year of activity history. Sign in with:
+
+| Email | Password | Role |
+|---|---|---|
+| `admin@example.com` | `Admin123!` | Admin — full access |
+| `manager@example.com` | `Manager123!` | Manager — manage non-admin users, view analytics |
+| `analyst@example.com` | `Analyst123!` | Analyst — read-only + export |
+| `member@example.com` | `Member123!` | Member — no admin access |
+
+Delete the `data/` directory to re-seed from scratch.
+
+### API overview
+
+All endpoints live under `/api` and enforce permissions server-side:
+
+- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- `GET /api/users` — `search`, `role`, `status`, `sort`, `order`, `page`, `pageSize`
+- `POST /api/users`, `GET/PATCH/DELETE /api/users/:id`
+- `GET /api/users/export?format=csv|json` (honors list filters), `POST /api/users/import`
+- `GET /api/roles` — roles with their permission sets
+- `GET /api/analytics/summary` and `GET /api/analytics/timeseries` — `from`, `to` (`YYYY-MM-DD`), optional `role`
+
+Safety rules built in: the last active admin can never be deleted, demoted or deactivated; users cannot delete themselves; only admins can manage admin accounts; login attempts are rate-limited; CSV exports are formula-escaped.
+
 ### Environment Configuration
 Ensure you have a `.env` file at the root of your project with the following content:
 ```

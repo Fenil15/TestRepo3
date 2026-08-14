@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in · Acme Admin</title>
+    <meta name="theme-color" content="#ADD8E6">
+    <script>
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    </script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+    <div class="login-shell">
+        <form class="card login-card" id="login-form" novalidate>
+            <h1>Sign in</h1>
+            <p class="sub">Access the admin dashboard and user management.</p>
+
+            <label class="lbl" for="email">Email</label>
+            <input class="field" id="email" name="email" type="email" autocomplete="username" required autofocus>
+
+            <label class="lbl" for="password">Password</label>
+            <input class="field" id="password" name="password" type="password" autocomplete="current-password" required>
+
+            <p class="err" id="login-error" role="alert"></p>
+
+            <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+
+            <div class="demo-creds">
+                Demo accounts (password pattern <code>Role123!</code>):
+                <code>admin@example.com</code>, <code>manager@example.com</code>,
+                <code>analyst@example.com</code> — e.g. <code>Admin123!</code>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('login-form');
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+
+            // Already signed in? Skip the form.
+            fetch('/api/auth/me', { credentials: 'same-origin' }).then((res) => {
+                if (res.ok) location.href = destination();
+            });
+
+            function destination() {
+                const next = new URLSearchParams(location.search).get('next');
+                // Only allow same-origin relative paths as redirect targets.
+                if (next && /^\/[^/\\]/.test(next)) return next;
+                return 'dashboard.html';
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errEl.textContent = '';
+                btn.disabled = true;
+                try {
+                    const session = await Admin.api('/api/auth/login', {
+                        method: 'POST',
+                        body: {
+                            email: form.email.value,
+                            password: form.password.value,
+                        },
+                    });
+                    if (session.permissions.length === 0) {
+                        location.href = 'index.html';
+                    } else if (!session.permissions.includes('analytics.view')) {
+                        location.href = 'users.html';
+                    } else {
+                        location.href = destination();
+                    }
+                } catch (err) {
+                    errEl.textContent = err.message || 'Sign in failed';
+                    btn.disabled = false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
