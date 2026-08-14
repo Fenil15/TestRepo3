@@ -1,7 +1,7 @@
 /* Base styles for the document */
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
+  background-color: #FFFF00; /* yellow */
   color: #333;
   margin: 0;
   padding: 0;
@@ -56,7 +56,7 @@ footer {
 
 /* Base rule for tab items */
 .tab-bar [role="tab"] {
-  color: #B0B0B0;
+  color: #707070;
 }
 
 /* Dark theme override for the tab bar */
@@ -69,13 +69,13 @@ footer {
 .tab-bar [role="tab"]:focus,
 .tab-bar [role="tab"]:hover {
   outline: none;
-  color: #B0B0B0;
+  color: #707070;
 }
 
 /* Active tab style */
 .tab-bar [aria-current="page"] {
   font-weight: bold;
-  color: #B0B0B0;
+  color: #707070;
 }
 
 p {
