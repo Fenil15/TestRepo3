@@ -1,7 +1,18 @@
+/* Theme tokens */
+:root {
+  /* Default background (kept for dark/unset theme) */
+  --page-bg: #ADD8E6;
+}
+
+/* Light theme overrides */
+[data-theme=light] {
+  --page-bg: #FFA500;
+}
+
 /* Base styles for the document */
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
+  background-color: var(--page-bg);
   color: #333;
   margin: 0;
   padding: 0;
