@@ -1,22 +1,42 @@
+/*
+  Theme tokens
+  - Light background uses Orange 500  (#FF9800).
+  - Dark background uses Deep Orange 900 (#E65100).
+  Foreground colors chosen for accessible contrast on each.
+*/
+:root,
+[data-theme="light"] {
+  --bg-color: #FF9800;   /* light theme orange */
+  --text-color: #111111; /* dark text on light orange */
+  --link-color: #111111; /* readable on light orange */
+}
+
+[data-theme="dark"] {
+  --bg-color: #E65100;   /* dark theme orange */
+  --text-color: #FFFFFF; /* light text on dark orange */
+  --link-color: #FFE0B2; /* warm light for contrast */
+}
+
 /* Base styles for the document */
+html, body {
+  height: 100%;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
-  color: #333;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   margin: 0;
   padding: 0;
 }
 
 header {
-  background-color: #0000FF;
-  color: white;
   padding: 10px 0;
   text-align: center;
 }
 
 nav {
-  background-color: #0000FF;
-  border-bottom: 1px solid #e7e7e7;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
 }
 
 nav ul {
@@ -33,13 +53,11 @@ nav ul li {
 
 nav ul li a {
   text-decoration: none;
-  color: #333;
+  color: inherit;
   font-weight: bold;
 }
 
 footer {
-  background-color: #0000FF;
-  color: white;
   text-align: center;
   padding: 10px 0;
   position: fixed;
@@ -50,7 +68,6 @@ footer {
 .tab-bar {
   display: flex;
   justify-content: space-around;
-  background-color: #0000FF;
   border-top: 1px solid rgba(0,0,0,0.1);
 }
 
@@ -59,27 +76,44 @@ footer {
   color: #B0B0B0;
 }
 
-/* Dark theme override for the tab bar */
-[data-theme="dark"] .tab-bar {
-  background-color: #0000FF;
-  border-top-color: rgba(255,255,255,0.1);
+/* Theme-scoped surfaces and text */
+[data-theme="light"] header,
+[data-theme="light"] nav,
+[data-theme="light"] footer,
+[data-theme="light"] .tab-bar {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: rgba(0,0,0,0.1);
 }
+
+[data-theme="dark"] header,
+[data-theme="dark"] nav,
+[data-theme="dark"] footer,
+[data-theme="dark"] .tab-bar {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-top-color: rgba(255,255,255,0.1);
+  border-bottom-color: rgba(255,255,255,0.1);
+}
+
+/* Links */
+a { color: var(--link-color); }
 
 /* Focus and hover styles for tab items */
 .tab-bar [role="tab"]:focus,
 .tab-bar [role="tab"]:hover {
   outline: none;
-  color: #B0B0B0;
+  color: inherit;
 }
 
 /* Active tab style */
 .tab-bar [aria-current="page"] {
   font-weight: bold;
-  color: #B0B0B0;
+  color: inherit;
 }
 
+/* Typography */
 p {
-  font-family: var(--font-family);
+  font-family: var(--font-family, Arial, sans-serif);
   margin: 0 0 10px 0;
 }
-
