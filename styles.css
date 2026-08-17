@@ -1,8 +1,8 @@
 /* Base styles for the document */
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
-  color: #333;
+  background-color: #FF0000; /* yellow */
+  color: #000000;
   margin: 0;
   padding: 0;
 }
