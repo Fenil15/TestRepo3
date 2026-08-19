@@ -1,6 +1,6 @@
 # Project Theme Information
 
-The primary theme/background color is light blue (#ADD8E6). This color choice ensures consistency and visual appeal across all pages.
+The primary theme/background color is Yellow 500 (#FFEB3B). This color choice ensures consistency and visual appeal across all pages.
 
 This repository contains static HTML files. To view them locally, you can use a simple HTTP server. Follow the instructions below:
 
@@ -67,14 +67,13 @@ The server handles the following:
 To perform a QA review, start by serving the application locally using one of the methods outlined above.
 
 ### Tab Bar Color Scheme
-The primary theme/background color is light blue (#ADD8E6). The tab text in the tab bar is light gray (#B0B0B0) across default, hover/focus, and active states.
+The primary theme/background color is Yellow 500 (#FFEB3B). The tab text in the tab bar is light gray (#B0B0B0) across default, hover/focus, and active states.
 
 ### Visual Checks
 - Verify the tab bar is visually aligned according to design specifications in both light and dark modes.
 
 ### QA Steps for Light/Dark Themes
 - Verify the visual presentation and that the tab bar retains the light gray tab text color (#B0B0B0) in both light and dark themes.
-- Confirm the app's primary theme accents use purple (#800080) consistently.
 - For dark mode, change the theme in localStorage with: `localStorage.setItem('theme', 'dark')` and refresh the page to ensure all components appear correctly in dark mode.
 
 ### Dark Mode Testing (Deprecated)
