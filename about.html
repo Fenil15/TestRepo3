@@ -1,15 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
     <title>About Us</title>
-    <meta name="theme-color" content="#ADD8E6">
-    <link rel="stylesheet" href="styles.css">
+    <meta name='theme-color' content='#F3E5F5'>
+    <script>
+        (function(){
+            var saved = localStorage.getItem('theme');
+            var t = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if(!m){ m = document.createElement('meta'); m.setAttribute('name','theme-color'); document.head.appendChild(m); }
+            m.setAttribute('content', t === 'dark' ? '#311B92' : '#F3E5F5');
+        })();
+    </script>
+    <link rel='stylesheet' href='styles.css'>
 </head>
 <body>
     <h1>About Us</h1>
     <p>Welcome to our website. We are dedicated to bringing you the best experience possible.</p>
-    <a href="index.html">Return to Home</a>
+    <a href='index.html'>Return to Home</a>
 </body>
 </html>
+HTML}
