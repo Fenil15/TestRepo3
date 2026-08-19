@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
     <title>Settings</title>
-    <meta name="theme-color" content="#ADD8E6">
+    <meta name='theme-color' content='#F3E5F5'>
     <script>
-        // Apply persisted or preferred theme as early as possible
+        // Apply persisted or preferred theme and sync theme-color ASAP
         (function() {
             var saved = localStorage.getItem('theme');
             var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if(!m){ m = document.createElement('meta'); m.setAttribute('name','theme-color'); document.head.appendChild(m); }
+            m.setAttribute('content', theme === 'dark' ? '#311B92' : '#F3E5F5');
         })();
     </script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel='stylesheet' href='styles.css'>
 </head>
 <body>
     <h1>Settings</h1>
     <label>
-        <input type="checkbox" id="theme-toggle"> Dark Theme
+        <input type='checkbox' id='theme-toggle'> Dark Theme
     </label>
     <br>
-    <a href="index.html">Back to Home</a>
-    <script src="toggleTheme.js"></script>
+    <a href='index.html'>Back to Home</a>
+    <script src='toggleTheme.js'></script>
 </body>
 </html>
+HTML}
