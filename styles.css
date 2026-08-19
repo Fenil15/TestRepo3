@@ -1,8 +1,21 @@
+/* Theme tokens */
+:root {
+  /* Light theme (purple) */
+  --bg: #F3E5F5;     /* lavender 50 */
+  --text: #212121;   /* near-black for AA on light */
+}
+
+[data-theme="dark"] {
+  /* Dark theme (deep purple) */
+  --bg: #311B92;     /* deep purple 900 */
+  --text: #FAFAFA;   /* near-white for AA on dark */
+}
+
 /* Base styles for the document */
 body {
   font-family: Arial, sans-serif;
-  background-color: #ADD8E6; /* yellow */
-  color: #333;
+  background-color: var(--bg);
+  color: var(--text);
   margin: 0;
   padding: 0;
 }
@@ -33,7 +46,7 @@ nav ul li {
 
 nav ul li a {
   text-decoration: none;
-  color: #333;
+  color: var(--text);
   font-weight: bold;
 }
 
@@ -82,4 +95,3 @@ p {
   font-family: var(--font-family);
   margin: 0 0 10px 0;
 }
-
